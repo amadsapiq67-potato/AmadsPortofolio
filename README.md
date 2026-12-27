@@ -1,0 +1,2 @@
+# AmadsPortofolio
+my first project vibe website portofolio for public. use this template for beginner and learning website development.
