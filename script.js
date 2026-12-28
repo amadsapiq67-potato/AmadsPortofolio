@@ -188,14 +188,18 @@ window.addEventListener('scroll', () => {
 const visitorCount = document.getElementById('visitor-count');
 
 if (visitorCount) {
-  fetch('https://counterapi.com/api/amadsportofolio.vercel.app/view/total-visitors', { cache: 'no-store' })
+  const workspace = 'total-visitors67';
+  const counterName = 'total-visitors';
+
+  fetch(`https://api.counterapi.dev/v2/${workspace}/${counterName}/up`, { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Counter service unavailable');
       return response.json();
     })
-    .then((data) => {
-      if (typeof data.value === 'number' || typeof data.value === 'string') {
-        visitorCount.textContent = Number(data.value).toLocaleString('id-ID');
+    .then((result) => {
+      const count = result?.data?.up_count ?? result?.value;
+      if (typeof count === 'number' || typeof count === 'string') {
+        visitorCount.textContent = Number(count).toLocaleString('id-ID');
       } else {
         throw new Error('Invalid counter response');
       }
