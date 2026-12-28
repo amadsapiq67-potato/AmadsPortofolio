@@ -26,14 +26,16 @@
   <main>
     <!-- Hero Section -->
     <section id="home" class="hero">
-      <p class="eyebrow">Halo Semua! Selamat Datang Di</p>
-      <h1 class="hero-title">Amad's Portofolio</h1>
-      <p class="hero-subtitle">
-        Vibe Coder &amp; Gamer SMK Yang Masih Pada Tahap Berkembang
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">Lihat Perjalanan</a>
-        <a href="#contact" class="btn btn-ghost">Discord Saya</a>
+      <div class="shape-box">
+        <p class="eyebrow">Halo Semua! Selamat Datang Di</p>
+        <h1 class="hero-title">Amad's Portofolio</h1>
+        <p class="hero-subtitle">
+          Vibe Coder &amp; Gamer SMK Yang Masih Pada Tahap Berkembang
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Lihat Perjalanan</a>
+          <a href="#contact" class="btn btn-ghost">Discord Saya</a>
+        </div>
       </div>
     </section>
 
@@ -44,16 +46,18 @@
         <span class="line"></span>
       </div>
       <div class="about-grid">
-        <p class="about-text">
-          Seorang Siswa SMK Yang Berfokus Mengembangkan Skill Enginering Dan Electricaly Di Bidang Teknologi, Perbaikan SmartPhone Serta Modder Game Online!
-        </p>
-        <div class="skills">
-          <span class="skill-tag">Coding</span>
-          <span class="skill-tag">Gaming</span>
-          <span class="skill-tag">Drawing</span>
-          <span class="skill-tag">Computating</span>
-          <span class="skill-tag">Oprek And Service SmartPhone</span>
-          <span class="skill-tag">Modder</span>
+        <div class="shape-box about-shape-box">
+          <p class="about-text">
+            Seorang Siswa SMK Yang Berfokus Mengembangkan Skill Enginering Dan Electricaly Di Bidang Teknologi, Perbaikan SmartPhone Serta Modder Game Online!
+          </p>
+          <div class="skills">
+            <span class="skill-tag">Coding</span>
+            <span class="skill-tag">Gaming</span>
+            <span class="skill-tag">Drawing</span>
+            <span class="skill-tag">Computating</span>
+            <span class="skill-tag">Oprek And Service SmartPhone</span>
+            <span class="skill-tag">Modder</span>
+          </div>
         </div>
       </div>
     </section>
@@ -64,6 +68,37 @@
         <h2>Jejak Perjalanan 3 Tahun Terakhir</h2>
         <span class="line"></span>
       </div>
+      <!-- 3D Travel Carousel: urutan maju Graffiti -> Modding -> Computing -->
+      <div class="journey-carousel reveal" id="journeyCarousel"
+           role="region" aria-label="Galeri perjalanan tiga tahun terakhir">
+        <div class="journey-stage" aria-live="off">
+          <figure class="journey-slide" data-slide="0" aria-label="Graffiti, perjalanan tahun 2024">
+            <img src="images/travel/grafitti.webp" alt="Karya street graffiti tahun 2024"
+                 width="1280" height="1280" fetchpriority="high" decoding="async">
+            <figcaption>2024 · GRAFFITI</figcaption>
+          </figure>
+          <figure class="journey-slide" data-slide="1" aria-label="Modding, perjalanan tahun 2025">
+            <img src="images/travel/modding.webp" alt="Karya modding game tahun 2025"
+                 width="1280" height="1280" loading="lazy" decoding="async">
+            <figcaption>2025 · MODDING</figcaption>
+          </figure>
+          <figure class="journey-slide" data-slide="2" aria-label="Computing, perjalanan tahun 2026">
+            <img src="images/travel/computing.webp" alt="Amads Project di komputer, perjalanan tahun 2026"
+                 width="1280" height="1280" loading="lazy" decoding="async">
+            <figcaption>2026 · COMPUTING</figcaption>
+          </figure>
+        </div>
+        <div class="journey-controls">
+          <button class="journey-arrow" type="button" data-journey-prev aria-label="Foto sebelumnya">←</button>
+          <div class="journey-dots" aria-label="Pilih foto">
+            <button class="journey-dot is-active" type="button" data-journey-to="0" aria-label="Tampilkan Graffiti" aria-pressed="true"></button>
+            <button class="journey-dot" type="button" data-journey-to="1" aria-label="Tampilkan Modding" aria-pressed="false"></button>
+            <button class="journey-dot" type="button" data-journey-to="2" aria-label="Tampilkan Computing" aria-pressed="false"></button>
+          </div>
+          <button class="journey-arrow" type="button" data-journey-next aria-label="Foto berikutnya">→</button>
+        </div>
+      </div>
+
       <div class="projects-grid">
         <article class="project-card" data-tilt>
           <div class="card-top">
@@ -104,21 +139,27 @@
         <span class="line"></span>
       </div>
       <div class="contact-box">
-        <p>Tertarik Membangun Koneksi Sesama Atau Sekedar Menyapa? Bisa DM Via Discord Dibawah.</p>
-        <button type="button" class="email-link" id="copyDiscord" title="Klik untuk menyalin username Discord">
-          @satans_user_saxx
-        </button>
+        <p>Tertarik Membangun Koneksi Sesama Atau Sekedar Menyapa? Bisa Klik Tautan Via Discord Dibawah.</p>
+        <a href="https://discord.com/users/@satans_user_saxx" target="_blank" rel="noopener noreferrer" class="email-link" id="copyDiscord" title="Buka profil Discord">
+          Discord @satans_user_saxx
+        </a>
+        <p>Kunjungi juga:</p>
         <div class="social-links">
-          <a href="#" target="_blank" rel="noopener noreferrer">Sapa</a>
-          <a href="#" target="_blank" rel="noopener noreferrer">Koneksi</a>
-          <a href="#" target="_blank" rel="noopener noreferrer">Berkembang</a>
+          <a href="https://github.com/amadsapiq67-potato" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.tiktok.com/@satans_user_saxx?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.youtube.com/@MamadSamp" target="_blank" rel="noopener noreferrer">YouTube</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; <span id="year"></span> Amad'sPort. Dibuat Sederhana Dengan Artivicial Intelegen Dan Sentuhan Humanis.</p>
+    <p>&copy; <span id="year"></span> Amad'sPort. Dibuat Sederhana Dengan Artificial Intelligence Dan Sentuhan Humanis.</p>
+    <div class="visitor-counter" aria-live="polite" aria-label="Total kunjungan website">
+      <span class="visitor-counter-label">Total kunjungan:</span>
+      <span id="visitor-count" class="visitor-count">Memuat...</span>
+      <span class="visitor-counter-credit">oleh <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer">CounterAPI</a></span>
+    </div>
   </footer>
 
   <!-- Notifikasi kecil saat menyalin username -->
