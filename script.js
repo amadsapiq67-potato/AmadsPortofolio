@@ -189,7 +189,7 @@ const visitorCount = document.getElementById('visitor-count');
 
 if (visitorCount) {
   const workspace = 'total-visitors67';
-  const counterName = 'total-visitors';
+  const counterName = 'total-visitors67';
 
   fetch(`https://api.counterapi.dev/v2/${workspace}/${counterName}/up`, { cache: 'no-store' })
     .then((response) => {
