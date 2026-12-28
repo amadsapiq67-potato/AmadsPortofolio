@@ -183,3 +183,124 @@ window.addEventListener('scroll', () => {
     }
   });
 });
+
+// 7. Penghitung total kunjungan website (page views)
+const visitorCount = document.getElementById('visitor-count');
+
+if (visitorCount) {
+  fetch('https://counterapi.com/api/amadsportofolio.vercel.app/view/total-visitors', { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error('Counter service unavailable');
+      return response.json();
+    })
+    .then((data) => {
+      if (typeof data.value === 'number' || typeof data.value === 'string') {
+        visitorCount.textContent = Number(data.value).toLocaleString('id-ID');
+      } else {
+        throw new Error('Invalid counter response');
+      }
+    })
+    .catch(() => {
+      visitorCount.textContent = 'belum tersedia';
+    });
+}
+
+
+// 8. 3D Travel Carousel: alur maju Graffiti -> Modding -> Computing
+(() => {
+  const carousel = document.getElementById('journeyCarousel');
+  if (!carousel) return;
+
+  const slides = Array.from(carousel.querySelectorAll('.journey-slide'));
+  const dots = Array.from(carousel.querySelectorAll('.journey-dot'));
+  const previousButton = carousel.querySelector('[data-journey-prev]');
+  const nextButton = carousel.querySelector('[data-journey-next]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersNoMotion = reduceMotion.matches;
+
+  if (slides.length < 2) return;
+
+  let currentIndex = 0;
+  let autoSlideTimer = null;
+  let carouselIsVisible = true;
+
+  function renderCarousel() {
+    slides.forEach((slide, index) => {
+      slide.classList.remove('is-left', 'is-center', 'is-right');
+      slide.removeAttribute('aria-current');
+
+      if (index === currentIndex) {
+        slide.classList.add('is-center');
+        slide.setAttribute('aria-current', 'true');
+      } else if (index === (currentIndex + 1) % slides.length) {
+        // Slide selanjutnya berada di kiri; saat maju, susunan bergerak ke kanan.
+        slide.classList.add('is-left');
+      } else if (index === (currentIndex - 1 + slides.length) % slides.length) {
+        slide.classList.add('is-right');
+      }
+    });
+
+    dots.forEach((dot, index) => {
+      const active = index === currentIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function stopAutoSlide() {
+    if (autoSlideTimer !== null) {
+      window.clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    if (prefersNoMotion || document.hidden || !carouselIsVisible) return;
+    if (carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+
+    autoSlideTimer = window.setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      renderCarousel();
+    }, 3000);
+  }
+
+  function goTo(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    renderCarousel();
+    startAutoSlide();
+  }
+
+  previousButton?.addEventListener('click', () => goTo(currentIndex - 1));
+  nextButton?.addEventListener('click', () => goTo(currentIndex + 1));
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      goTo(Number(dot.dataset.journeyTo));
+    });
+  });
+
+  carousel.addEventListener('mouseenter', stopAutoSlide);
+  carousel.addEventListener('mouseleave', startAutoSlide);
+  carousel.addEventListener('focusin', stopAutoSlide);
+  carousel.addEventListener('focusout', () => {
+    window.setTimeout(startAutoSlide, 0);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoSlide();
+    else startAutoSlide();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const carouselObserver = new IntersectionObserver((entries) => {
+      carouselIsVisible = entries.some((entry) => entry.isIntersecting);
+      if (carouselIsVisible) startAutoSlide();
+      else stopAutoSlide();
+    }, { threshold: 0.15 });
+    carouselObserver.observe(carousel);
+  }
+
+  renderCarousel();
+  startAutoSlide();
+})();
